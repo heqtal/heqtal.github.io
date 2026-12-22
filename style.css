@@ -229,27 +229,7 @@ section h2 {
     position: relative;
 }
 
-.anchor-nav ul {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 12px;
-    padding: 0;
-    list-style: none;
-    margin-top: 15px;
-}
 
-.anchor-nav li a {
-    display: block;
-    background-color: var(--black);
-    color: white;
-    padding: 8px 12px;
-    font-size: 12px;
-    text-align: center;
-}
-
-.anchor-nav li a:hover {
-    background-color: var(--blue);
-}
 
 /* =========================
    カード
@@ -675,13 +655,6 @@ section h2 {
         grid-template-columns: 1fr;
     }
 
-    .anchor-nav ul {
-        flex-direction: column;
-    }
-
-    .anchor-nav li a {
-        text-align: center;
-    }
 
     .game-link {
         grid-template-columns: 1fr;
@@ -1055,4 +1028,68 @@ section h2 {
 
 .guideline-rule li {
     margin-bottom: 5px;
+}
+
+/* =========================
+   Ko-fi 専用コーナー
+========================= */
+
+.kofi-container {
+    background-color: white;
+    border: 2px solid var(--blue);
+    padding: 25px;
+    text-align: center;
+}
+
+.kofi-container p {
+    margin: 15px 0 0;
+    font-size: 18px;
+    color: blue;
+}
+
+/* GIFとバッジを横並びにする */
+.kofi-link-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px; /* GIFとバッジの間のすき間 */
+    padding: 10px 20px;
+    border: 2px solid transparent;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+/* ホバー時の演出 */
+.kofi-link-box:hover {
+    transform: translateY(-4px);
+    border-color: var(--blue);
+}
+
+/* アニメーションGIFのサイズ */
+.kofi-gif {
+    width: 100px; /* お好みで調整してください */
+    height: auto;
+    display: block;
+}
+
+/* バッジ画像のサイズ */
+.kofi-badge {
+    height: 160px; /* GIFの大きさに合わせて調整してください */
+    width: auto;
+    display: block;
+}
+
+/* スマホ表示のときは少し小さくして収める */
+@media (max-width: 650px) {
+    .kofi-link-box {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .kofi-gif {
+        width: 90px;
+    }
+
+    .kofi-badge {
+        height: 80px;
+    }
 }
